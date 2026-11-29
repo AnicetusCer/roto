@@ -32,7 +32,7 @@ Roto is an offline, privacy-first Android app that answers one simple question: 
 1. **Install the app on your phone**
    - Side-load the latest APK (release builds live in `app/build/outputs/apk/release`).
    - Or generate your own signed build by following the [build guide](docs/BUILDING.md).
-   - F-Droid and Google Play listings are planned; once live you can install directly from those stores. Release APKs are published as `roto-v<version>.apk` (e.g. `roto-v1.0.8.apk`) on GitHub to match F-Droid’s Binaries pattern.
+   - Install [Roto from F-Droid](https://f-droid.org/packages/org.roto/) or download the signed APK from [GitHub Releases](https://github.com/AnicetusCer/roto/releases).
 2. **Generate the rota JSON**
    - On the setup screen tap **Copy AI Instructions**.
    - Paste the prompt into your preferred assistant (ChatGPT, Claude, Copilot, etc.) and either have a conversation with the AI or share an existing rota you have, such as a PDF/photo/text so it can build your rota file.
@@ -125,7 +125,7 @@ The full AI helper prompt lives in `app/src/main/assets/ai_llm_instructions.txt`
 
 See [`docs/BUILDING.md`](docs/BUILDING.md) for environment prerequisites, debug builds, release signing, and Play/F-Droid packaging. The high-level layout:
 
-- Default dependency pins are kept reproducible for F-Droid; pass `-PuseLatestDeps=true` to Gradle if you want a Play/local build with the newest library versions.
+- F-Droid, GitHub and local builds use the same pinned library versions.
 
 - `app/src/main/java/org/roto/data` – Roto models, repository, and DataStore-backed preferences.
 - `app/src/main/java/org/roto/domain` – Rotation logic that resolves overrides, notes, and slot lists.

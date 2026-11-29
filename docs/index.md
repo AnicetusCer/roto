@@ -28,7 +28,7 @@ For a full walkthrough of the JSON schema, see `docs/SCHEMA.md` in the source re
 Roto is distributed through open app stores and direct APKs.
 
 - Google Play: _link to be added once published_  
-- F‑Droid: _link to be added once the package is accepted_  
+- F‑Droid: [Install Roto](https://f-droid.org/packages/org.roto/)  
 - Source code & releases: <https://github.com/AnicetusCer/roto>
 
 ## Privacy & legal

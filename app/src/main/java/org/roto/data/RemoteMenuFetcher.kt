@@ -49,7 +49,7 @@ class RemoteMenuFetcher(
                 if (!response.isSuccessful) {
                     throw IOException("HTTP ${response.code} downloading shared rota.")
                 }
-                response.body?.string() ?: throw IOException("Empty response from shared rota.")
+                response.body.string()
             }
             val timestamp = System.currentTimeMillis()
             val persistAction: () -> Unit = {

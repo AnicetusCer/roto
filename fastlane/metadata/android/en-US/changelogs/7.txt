@@ -1,0 +1,1 @@
+Updated the libraries used for the rota viewer, home-screen widget, local storage and shared-link downloads. Roto now targets Android 16 and continues to support Android 7.0 and later.

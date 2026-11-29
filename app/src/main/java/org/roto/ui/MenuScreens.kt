@@ -1,5 +1,6 @@
 package org.roto.ui
 
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -67,11 +68,12 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.nativeClipboardManager
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -84,7 +86,6 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
-import java.util.Locale
 import kotlinx.coroutines.launch
 import org.roto.R
 import org.roto.data.MenuSelection
@@ -109,7 +110,7 @@ fun MenuRoot(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current.nativeClipboardManager
 
     val openDocumentLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -134,7 +135,7 @@ fun MenuRoot(
         onSubmitPastedJson = viewModel::submitPastedJson,
         onShareCurrentLocal = { viewModel.shareCurrentLocalRota(context) },
         onCopyInstructions = {
-            clipboard.setText(AnnotatedString(viewModel.getAiInstructions()))
+            clipboard.setPrimaryClip(ClipData.newPlainText("plain text", viewModel.getAiInstructions()))
         },
         onCopySample = viewModel::copySampleToDownloads,
         onApplySampleSelection = viewModel::applySampleSelection,
@@ -987,14 +988,12 @@ private fun SourceControls(
                         Text("Menu")
                     }
                 }
-                onOpenSettings?.let { open ->
-                    TextButton(
-                        onClick = open,
-                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
-                        modifier = Modifier.heightIn(min = 28.dp)
-                    ) {
-                        Text("Settings", style = MaterialTheme.typography.labelSmall)
-                    }
+                TextButton(
+                    onClick = onOpenSettings,
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                    modifier = Modifier.heightIn(min = 28.dp)
+                ) {
+                    Text("Settings", style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
@@ -1136,8 +1135,9 @@ private fun PasteJsonDialog(
     )
 }
 
+@Composable
 private fun formatLastSynced(epochMillis: Long): String {
-    val formatter = DateTimeFormatter.ofPattern("d MMM yyyy HH:mm", Locale.getDefault())
+    val formatter = DateTimeFormatter.ofPattern("d MMM yyyy HH:mm", LocalLocale.current.platformLocale)
     return formatter.format(Instant.ofEpochMilli(epochMillis).atZone(ZoneId.systemDefault()))
 }
 
@@ -1178,7 +1178,7 @@ private fun ShareCopyButtons(
     url: String,
     padding: PaddingValues = PaddingValues(horizontal = 6.dp, vertical = 0.dp)
 ) {
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current.nativeClipboardManager
     val context = LocalContext.current
     IconButton(
         onClick = { shareLink(context, url) },
@@ -1189,7 +1189,7 @@ private fun ShareCopyButtons(
         Icon(imageVector = Icons.Filled.Share, contentDescription = "Share link")
     }
     IconButton(
-        onClick = { clipboard.setText(AnnotatedString(url)) },
+        onClick = { clipboard.setPrimaryClip(ClipData.newPlainText("plain text", url)) },
         modifier = Modifier
             .size(32.dp)
             .padding(padding)
@@ -1827,9 +1827,10 @@ private fun WeekMenuCard(weekMenu: WeekMenu, modifier: Modifier = Modifier) {
             )
             val today = LocalDate.now()
             val tomorrow = today.plusDays(1)
+            val locale = LocalLocale.current.platformLocale
             weekMenu.days.forEachIndexed { index, day ->
                 val headerText = day.menu?.formattedDate ?: run {
-                    val dayName = day.date.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())
+                    val dayName = day.date.dayOfWeek.getDisplayName(TextStyle.FULL, locale)
                     "$dayName · ${day.date}"
                 }
                 val (containerColor, contentColor, borderColor) = when (day.date) {

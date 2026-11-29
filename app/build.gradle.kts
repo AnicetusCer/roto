@@ -3,11 +3,9 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
 }
-
-val useLatestDeps = (project.findProperty("useLatestDeps") as? String)?.toBoolean() == true
 
 fun Project.loadSigningProps(): Properties? {
     val propsFile = File(System.getProperty("user.home"), ".gradle/keystore-com.anicetuscer.roto.properties")
@@ -18,14 +16,16 @@ fun Project.loadSigningProps(): Properties? {
 
 android {
     namespace = "org.roto"
-    compileSdk = 35
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "org.roto"
         minSdk = 24
-        targetSdk = 35
-        versionCode = 6
-        versionName = "1.0.8"
+        targetSdk = 36
+        versionCode = 7
+        versionName = "1.0.9"
     }
 
     compileOptions {
@@ -33,15 +33,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
 
     buildFeatures {
         compose = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.8"
     }
 
     packaging {
@@ -103,40 +97,31 @@ afterEvaluate {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2024.02.01")
+    val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
     implementation(composeBom)
     androidTestImplementation(composeBom)
 
-    val desugarVersion = if (useLatestDeps) "2.1.5" else "2.0.4"
-    val coreKtxVersion = if (useLatestDeps) "1.17.0" else "1.13.1"
-    val lifecycleVersion = if (useLatestDeps) "2.10.0" else "2.7.0"
-    val activityVersion = if (useLatestDeps) "1.12.1" else "1.9.0"
-    val materialVersion = if (useLatestDeps) "1.13.0" else "1.11.0"
-    val datastoreVersion = if (useLatestDeps) "1.2.0" else "1.1.1"
-    val glanceVersion = if (useLatestDeps) "1.1.1" else "1.0.0"
-    val workVersion = if (useLatestDeps) "2.9.1" else "2.9.0"
-
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:$desugarVersion")
-    implementation("androidx.core:core-ktx:$coreKtxVersion")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:$lifecycleVersion")
-    implementation("androidx.activity:activity-compose:$activityVersion")
-    implementation("androidx.lifecycle:lifecycle-runtime-compose:$lifecycleVersion")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.1")
+    implementation("androidx.activity:activity-compose:1.13.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
 
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
-    implementation("com.google.android.material:material:$materialVersion")
+    implementation("com.google.android.material:material:1.14.0")
     implementation("androidx.compose.material:material-icons-extended")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
-    implementation("androidx.datastore:datastore-preferences:$datastoreVersion")
-    implementation("androidx.glance:glance:$glanceVersion")
-    implementation("androidx.glance:glance-appwidget:$glanceVersion")
-    implementation("androidx.work:work-runtime-ktx:$workVersion")
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+    implementation("androidx.datastore:datastore-preferences:1.3.0")
+    implementation("androidx.glance:glance:1.2.0")
+    implementation("androidx.glance:glance-appwidget:1.2.0")
+    implementation("androidx.work:work-runtime-ktx:2.12.0")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
 
     testImplementation("junit:junit:4.13.2")
-    androidTestImplementation("androidx.test.ext:junit:1.1.5")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")

@@ -6,7 +6,7 @@ This document covers the developer build process end-to-end: environment prerequ
 
 ## Prerequisites
 
-- Android Studio or Android command-line tools with SDK Platform 34 and Build-Tools 35 (or newer)
+- Android Studio or Android command-line tools with SDK Platform 37.1 and Build-Tools 36.0.0
 - JDK 21
 - Gradle Wrapper (included in repo)
 - `adb` and `apksigner` on your `PATH`
@@ -82,15 +82,9 @@ For fdroiddata update MRs:
 - GitLab's Code Quality widget is used by fdroiddata as an APK report channel; informational entries for permissions, signing key, APK size/ABI, and reproducible build artifacts are expected.
 - GitLab's "No security scans enabled" and "License Compliance failed loading results" widgets are GitLab-native security/compliance report notices. They are not F-Droid blockers unless a CI job fails or a maintainer comments.
 
-### Dependency profiles (F-Droid vs. “latest”)
+### Dependency versions
 
-The default dependencies in `app/build.gradle.kts` are pinned for F-Droid reproducibility. To build with newer libraries (e.g., for Play or local testing), enable the toggle:
-
-```bash
-./gradlew -PuseLatestDeps=true :app:assembleRelease
-```
-
-With `useLatestDeps=true`, common libraries (core-ktx, lifecycle, activity-compose, material, datastore, glance, work, desugar) switch to newer versions. Leave the flag off for F-Droid-compatible, pinned builds.
+All builds use the same pinned library versions in `app/build.gradle.kts`.
 
 ### App Bundle (Google Play)
 

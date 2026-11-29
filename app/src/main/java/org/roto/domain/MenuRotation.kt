@@ -38,7 +38,7 @@ data class DayResult(
 )
 
 private val displayFormatter: DateTimeFormatter =
-    DateTimeFormatter.ofPattern("EEEE d MMM yyyy", Locale.getDefault())
+    DateTimeFormatter.ofPattern("EEEE d MMM yyyy", Locale.ROOT)
 
 fun getMenuForDate(rotaData: RotoData, targetDate: LocalDate): DayResult? {
     val mondayOfWeek = targetDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
@@ -60,7 +60,7 @@ fun getMenuForDate(rotaData: RotoData, targetDate: LocalDate): DayResult? {
     return DayResult(
         date = targetDate,
         dayOfWeek = targetDate.dayOfWeek,
-        formattedDate = displayFormatter.format(targetDate),
+        formattedDate = displayFormatter.withLocale(Locale.getDefault()).format(targetDate),
         slots = resolved.slots,
         notes = resolved.notes,
         specialEvents = resolved.specialEvents,

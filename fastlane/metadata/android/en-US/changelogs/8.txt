@@ -1,0 +1,1 @@
+Fixed the home-screen widget buttons so Today, Tomorrow, Reload, and Fetch respond again.
